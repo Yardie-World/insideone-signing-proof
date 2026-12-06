@@ -1,9 +1,9 @@
 # Requirement → evidence map
 
-The posting was not pasted into this pack, so the rows use the responsibilities
-that appear in almost every software engineering role of this kind. Delete or
-rewrite any row that does not match the actual posting before submitting; a
-mismatched map is worse than none.
+This map connects the work sample to the responsibilities of a software
+engineering role: strong Python, API and backend design, security engineering,
+testing, documentation and product judgement. Each row points at the code or
+document where the claim can be checked.
 
 | Requirement | Evidence in this pack | Where to look |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ mismatched map is worse than none.
 | Documentation | One-page proof, case study, design note, runbook-style checklist | this pack |
 | Product thinking | Scope cut explicitly: what is real, what is deferred, and why | `README.md`, `case-study.md` §7 |
 | Incident mindset | Threat model with demo mitigation vs production control | `pki-design.md` §9 |
-| Communication | Short and long versions of the same claim, written for a reviewer with limited time | `PROOF.md` |
+| Communication | Short and long versions of the same claim, written for a reviewer with limited time | `README.md`, `case-study.md` |
 
 ## Python specifics a reviewer can check quickly
 

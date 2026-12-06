@@ -1,33 +1,18 @@
-# Proof pack — Document Signing Workflows (with PKI)
+# Document signing workflows on a two-tier PKI
 
-Submission material for the insideOne skills proof.
+Work sample by **John Macharia Mwangi** — a runnable reference implementation of
+ordered, multi-party document signing with X.509 certificates.
 
-**Primary skill:** `Document Signing Workflows`
-**Same artifact supports:** `PKI Infrastructure`
-**Role fit:** Software Engineer — Python, with the same design expressed in TypeScript, Go, Java and .NET.
+A document is bound to an envelope before the first signature. Signers act in
+order, each signature is bound to the signer's certificate, retries are
+idempotent, and verification runs offline against the document, the certificate
+chain and a CRL. Every state change lands in a hash-chained audit log.
 
-> Use the primary label exactly as written on the skill page. "Signatures" was
-> rejected because it is a concept, not a testable skill. Put PKI in the
-> description, not in the skill field.
-
-## Set before publishing
-
-| Field | Value |
-| --- | --- |
-| Repository | `https://github.com/Yardie-World/insideone-signing-proof` — create this repo and push this folder |
-| Name | John Macharia Mwangi |
-
-The proof link must be the **repository**, not your profile. If the form also has
-a portfolio/website field, put `https://github.com/Yardie-World` there.
-
-Read `docs/make-it-yours.md` first: the process includes a live challenge, so
-submit only what you can explain and change yourself.
-
-## 60-second review path
+## Run it
 
 ```bash
-git clone https://github.com/Yardie-World/insideone-signing-proof proof
-cd proof/signing-workflow
+git clone https://github.com/Yardie-World/insideone-signing-proof
+cd insideone-signing-proof/signing-workflow
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -35,40 +20,37 @@ python -m signing_workflow demo
 python -m unittest discover -s tests -v
 ```
 
-You should see six `PASS` rows at the end of the demo and 17 passing tests.
-`signing-workflow/OUTPUT.txt` is the captured clean run if you would rather read
-than execute.
+The demo ends with six `PASS` rows and the suite has 17 tests.
+`signing-workflow/OUTPUT.txt` is the captured clean run.
 
-## Files
+## What it demonstrates
 
-| File | Use |
+| Claim | Where to look |
 | --- | --- |
-| `PROOF.md` | Copy-paste text for the skill page ("Drop a proof") |
-| `docs/make-it-yours.md` | How to own this before publishing (read this first) |
-| `docs/case-study.md` | The main document: problem, design, trade-offs, failures, results |
-| `docs/pki-design.md` | Certificate profiles, revocation, timestamping, threat model |
-| `docs/job-mapping.md` | Requirement → evidence map for the software engineering role |
-| `docs/submission-checklist.md` | Step-by-step submission, scoring strategy, do-nots |
-| `docs/vouch-request.md` | Copy for asking a colleague to vouch |
-| `docs/interview-notes.md` | Twelve likely follow-up questions with short answers |
-| `signing-workflow/` | Runnable artifact, tests, captured output |
+| Ordered, multi-party signing with explicit state transitions | `signing-workflow/signing_workflow/workflow.py` |
+| X.509 issuance with correct profiles (`nonRepudiation`, `id-kp-documentSigning`) | `signing-workflow/signing_workflow/ca.py`, `docs/pki-design.md` |
+| Offline verification with named checks, not a boolean | `signing-workflow/signing_workflow/verify.py` |
+| Revocation: signed CRL, revocation status and freshness | `signing-workflow/signing_workflow/pki.py` |
+| Tamper-evident audit trail | `signing-workflow/signing_workflow/audit.py` |
+| Failure-path tests: tamper, revocation, expiry, order, replay, audit edits | `signing-workflow/tests/` |
+| Design rationale and trade-offs | `docs/case-study.md` |
+| Certificate profiles, key custody, timestamping, threat model | `docs/pki-design.md` |
 
-## What this proves, in one table
+## Layout
 
-| Claim | Where a reviewer can check it |
+| Path | Purpose |
 | --- | --- |
-| Designs a signing flow end to end | `docs/case-study.md`, `workflow.py` |
-| Can implement X.509 correctly | `ca.py`, certificate profile table in `docs/pki-design.md` |
-| Understands revocation, not just signing | `pki.py`, tamper/revocation checks in `verify.py` |
-| Writes testable failure paths | 17 tests in `tests/`, most named after a failure mode |
-| Python beyond scripts | Typing, dataclasses, state machine, packaging, CLI, tests |
-| Security judgement | Trade-off and threat-model tables, explicit non-goals |
-| Communicates with engineers and non-engineers | This pack: one-page proof, case study, design note |
+| `signing-workflow/` | Python package, CLI, tests and captured demo output |
+| `docs/case-study.md` | Problem, architecture, decisions, failure modes, results |
+| `docs/pki-design.md` | PKI design note: profiles, revocation, LTV, threats |
+| `docs/job-mapping.md` | Requirement → evidence map for a software engineering role |
 
-## Stated limitations (on purpose)
+## Scope
 
 The demo generates keys locally, uses a JSON manifest instead of PAdES, has no
-timestamp authority, and keeps state in memory. These are not hidden; each has a
-migration path in `docs/pki-design.md`. A submission that claims production
-hardening it does not have is a red flag; a submission that names its own gaps
-and the fix is an engineering signal.
+timestamp authority, and keeps state in memory. Those limits are deliberate and
+each has a migration path in `docs/pki-design.md`; a work sample should state
+what it does not do.
+
+All documents, names and certificates are synthetic. No client or personal data
+is included. See `NOTICE`.
