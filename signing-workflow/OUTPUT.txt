@@ -1,0 +1,116 @@
+
+--- 1. PKI --------------------------------------------------------
+root     CN=Proof Demo Root CA R1,O=insideOne Proof Demo
+         serial=d8f1c8d31daeaa2f2109e287754c5f58a948787 expires=2036-12-03
+issuing  CN=Proof Demo Issuing CA R1,O=insideOne Proof Demo
+         serial=7a2d048ce76195dfe3f18fec2c0aa33e6418030c expires=2031-12-05
+alice    1.2.840.113549.1.9.1=alice@example.com,CN=Alice Example,O=insideOne Proof Demo
+         serial=2330b50575f7399372d9c801eb10fbb7db97adaa expires=2027-12-06
+bob      1.2.840.113549.1.9.1=bob@example.com,CN=Bob Example,O=insideOne Proof Demo
+         serial=2499c278af408d7c8f1e29da5d0a4b8bc3fbf353 expires=2027-12-06
+
+--- 2. Envelope ---------------------------------------------------
+document  1268 bytes -> document.pdf
+sent      {'id': 'env_484e5d0fc20c', 'document': 'mutual-nda.pdf', 'state': 'sent', 'signed': [], 'pending': ['alice', 'bob'], 'events': 4}
+signed    {'id': 'env_484e5d0fc20c', 'document': 'mutual-nda.pdf', 'state': 'partially_signed', 'signed': ['alice'], 'pending': ['bob'], 'events': 5}
+
+--- 3. Verify Alice's signature -----------------------------------
+RESULT: VALID
+[PASS] MANIFEST_VERSION - version='1'
+[PASS] WORKFLOW_BINDING - workflow_id='env_484e5d0fc20c'
+[PASS] DOCUMENT_INTEGRITY - document bytes match the signed hash
+[PASS] DOCUMENT_SIZE - 1268 bytes
+[PASS] SIGNER_BINDING - manifest is bound to the supplied certificate
+[PASS] SIGNATURE - RSA-PSS/SHA-256 over canonical manifest
+[PASS] CHAIN - 1.2.840.113549.1.9.1=alice@example.com,CN=Alice Example,O=insideOne Proof Demo -> CN=Proof Demo Issuing CA R1,O=insideOne Proof Demo -> CN=Proof Demo Root CA R1,O=insideOne Proof Demo
+[PASS] CERT_VALIDITY_LEAF - 2026-12-06 to 2027-12-06
+[PASS] CERT_VALIDITY_INTERMEDIATE - 2026-12-06 to 2031-12-05
+[PASS] CERT_VALIDITY_ROOT - 2026-12-06 to 2036-12-03
+[PASS] KEY_USAGE - digitalSignature + nonRepudiation
+[PASS] EXTENDED_KEY_USAGE - id-kp-documentSigning present
+[PASS] CRL_SIGNATURE - signed by the issuing CA
+[PASS] REVOCATION - signer certificate is not revoked
+[PASS] CRL_FRESHNESS - next update 2026-12-13T17:42:38+00:00
+
+completed {'id': 'env_484e5d0fc20c', 'document': 'mutual-nda.pdf', 'state': 'completed', 'signed': ['alice', 'bob'], 'pending': [], 'events': 7}
+
+--- 4. Verify Bob's signature -------------------------------------
+RESULT: VALID
+[PASS] MANIFEST_VERSION - version='1'
+[PASS] WORKFLOW_BINDING - workflow_id='env_484e5d0fc20c'
+[PASS] DOCUMENT_INTEGRITY - document bytes match the signed hash
+[PASS] DOCUMENT_SIZE - 1268 bytes
+[PASS] SIGNER_BINDING - manifest is bound to the supplied certificate
+[PASS] SIGNATURE - RSA-PSS/SHA-256 over canonical manifest
+[PASS] CHAIN - 1.2.840.113549.1.9.1=bob@example.com,CN=Bob Example,O=insideOne Proof Demo -> CN=Proof Demo Issuing CA R1,O=insideOne Proof Demo -> CN=Proof Demo Root CA R1,O=insideOne Proof Demo
+[PASS] CERT_VALIDITY_LEAF - 2026-12-06 to 2027-12-06
+[PASS] CERT_VALIDITY_INTERMEDIATE - 2026-12-06 to 2031-12-05
+[PASS] CERT_VALIDITY_ROOT - 2026-12-06 to 2036-12-03
+[PASS] KEY_USAGE - digitalSignature + nonRepudiation
+[PASS] EXTENDED_KEY_USAGE - id-kp-documentSigning present
+[PASS] CRL_SIGNATURE - signed by the issuing CA
+[PASS] REVOCATION - signer certificate is not revoked
+[PASS] CRL_FRESHNESS - next update 2026-12-13T17:42:38+00:00
+
+--- 5. Tamper test (one byte changed) -----------------------------
+RESULT: INVALID
+[PASS] MANIFEST_VERSION - version='1'
+[PASS] WORKFLOW_BINDING - workflow_id='env_484e5d0fc20c'
+[FAIL] DOCUMENT_INTEGRITY - expected 31a7a742f24de1533598318885ecb4d11b958d1a83d924359c288f232cf92aef, got 47df1156f7a6347a0e639a7fbdfc8a2d32689a138c853b7633401ce2f95e36a9
+[PASS] DOCUMENT_SIZE - 1268 bytes
+[PASS] SIGNER_BINDING - manifest is bound to the supplied certificate
+[PASS] SIGNATURE - RSA-PSS/SHA-256 over canonical manifest
+[PASS] CHAIN - 1.2.840.113549.1.9.1=bob@example.com,CN=Bob Example,O=insideOne Proof Demo -> CN=Proof Demo Issuing CA R1,O=insideOne Proof Demo -> CN=Proof Demo Root CA R1,O=insideOne Proof Demo
+[PASS] CERT_VALIDITY_LEAF - 2026-12-06 to 2027-12-06
+[PASS] CERT_VALIDITY_INTERMEDIATE - 2026-12-06 to 2031-12-05
+[PASS] CERT_VALIDITY_ROOT - 2026-12-06 to 2036-12-03
+[PASS] KEY_USAGE - digitalSignature + nonRepudiation
+[PASS] EXTENDED_KEY_USAGE - id-kp-documentSigning present
+[PASS] CRL_SIGNATURE - signed by the issuing CA
+[PASS] REVOCATION - signer certificate is not revoked
+[PASS] CRL_FRESHNESS - next update 2026-12-13T17:42:38+00:00
+
+--- 6. Revocation test --------------------------------------------
+RESULT: INVALID
+[PASS] MANIFEST_VERSION - version='1'
+[PASS] WORKFLOW_BINDING - workflow_id='env_484e5d0fc20c'
+[PASS] DOCUMENT_INTEGRITY - document bytes match the signed hash
+[PASS] DOCUMENT_SIZE - 1268 bytes
+[PASS] SIGNER_BINDING - manifest is bound to the supplied certificate
+[PASS] SIGNATURE - RSA-PSS/SHA-256 over canonical manifest
+[PASS] CHAIN - 1.2.840.113549.1.9.1=bob@example.com,CN=Bob Example,O=insideOne Proof Demo -> CN=Proof Demo Issuing CA R1,O=insideOne Proof Demo -> CN=Proof Demo Root CA R1,O=insideOne Proof Demo
+[PASS] CERT_VALIDITY_LEAF - 2026-12-06 to 2027-12-06
+[PASS] CERT_VALIDITY_INTERMEDIATE - 2026-12-06 to 2031-12-05
+[PASS] CERT_VALIDITY_ROOT - 2026-12-06 to 2036-12-03
+[PASS] KEY_USAGE - digitalSignature + nonRepudiation
+[PASS] EXTENDED_KEY_USAGE - id-kp-documentSigning present
+[PASS] CRL_SIGNATURE - signed by the issuing CA
+[FAIL] REVOCATION - revoked at 2026-12-06T17:42:38+00:00
+[PASS] CRL_FRESHNESS - next update 2026-12-13T17:42:38+00:00
+
+--- 7. Audit trail ------------------------------------------------
+intact   7 events, chain intact
+tampered event 4: content does not match its hash
+
+--- 8. Written artifacts ------------------------------------------
+alice.signature.json            1075 bytes
+audit-log.json                  3061 bytes
+bob.signature.json              1069 bytes
+document.pdf                    1268 bytes
+alice.crt.pem                   1456 bytes
+alice.key.pem                   1708 bytes
+bob.crt.pem                     1448 bytes
+bob.key.pem                     1704 bytes
+issuing-ca.crl.pem               715 bytes
+issuing-ca.crt.pem              1261 bytes
+issuing-ca.key.pem              1704 bytes
+root-ca.crt.pem                 1257 bytes
+root-ca.key.pem                 1704 bytes
+
+--- Summary -------------------------------------------------------
+PASS  alice signature valid
+PASS  bob signature valid
+PASS  tampered document rejected
+PASS  revoked signer rejected
+PASS  audit chain intact
+PASS  audit tamper detected
